@@ -1,0 +1,531 @@
+{% load static %} <!-- Carrega os arquivos estáticos do Django. -->
+<!DOCTYPE html> <!-- Define que o documento usa HTML5. -->
+<html lang="pt-BR"> <!-- Define o idioma da página. -->
+
+<head> <!-- Inicia as configurações da página. -->
+    <meta charset="UTF-8"> <!-- Permite acentos e caracteres especiais. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta a página a celulares. -->
+    <title>Discos e Devaneios</title> <!-- Define o título da aba. -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Prepara o carregamento das fontes. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Otimiza a conexão das fontes. -->
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Special+Elite&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"> <!-- Carrega as fontes utilizadas no site. -->
+
+    <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}"> <!-- Conecta o arquivo CSS. -->
+</head> <!-- Encerra as configurações. -->
+
+<body> <!-- Inicia o conteúdo visível da página. -->
+
+    <div class="aviso-topo">Frete por nossa conta acima de R$ 350 — cada pacote segue embrulhado à mão</div> <!-- Exibe o aviso de frete. -->
+
+    <header class="cabecalho"> <!-- Cria o cabeçalho da loja. -->
+
+        <a class="marca" href="#inicio"> <!-- Cria o link da marca para o início. -->
+            <span class="marca-disco"><span></span></span> <!-- Desenha o símbolo de um disco. -->
+            <span class="marca-nome">DISCOS E<br>DEVANEIOS</span> <!-- Exibe o nome da loja. -->
+        </a> <!-- Encerra a marca. -->
+
+        <nav class="menu-principal"> <!-- Inicia a navegação principal. -->
+            <a href="#discos">Discos</a> <!-- Link para os produtos. -->
+            <a href="#historia">Nossa história</a> <!-- Link para a história da loja. -->
+            <a href="#garimpo">Garimpo da semana</a> <!-- Link para a seleção de discos. -->
+        </nav> <!-- Encerra a navegação. -->
+
+        <form class="pesquisa" action="#discos" method="get"> <!-- Cria o campo de pesquisa. -->
+            <input type="search" name="pesquisa" placeholder="Buscar um disco" aria-label="Buscar um disco"> <!-- Campo para digitar o nome do disco. -->
+            <button type="submit" aria-label="Pesquisar">⌕</button> <!-- Botão de pesquisa. -->
+        </form> <!-- Encerra o formulário. -->
+        <a href="#carrinho" class="link-carrinho" aria-label="Carrinho de compras">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="22" height="22"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </svg>
+
+    <span>Carrinho (<span id="contador-carrinho">0</span>)</span>
+        </a>
+
+    </header> <!-- Encerra o cabeçalho. -->
+
+    <main> <!-- Inicia o conteúdo principal. -->
+
+        <section class="hero" id="inicio"> <!-- Cria a apresentação principal da loja. -->
+
+            <div class="hero-texto"> <!-- Agrupa os textos da apresentação. -->
+
+                <span class="selo-hero">Acervo particular</span> <!-- Exibe o selo decorativo. -->
+
+                <p class="sobretitulo">MÚSICA BRASILEIRA EM VINIL · DESDE OUTROS TEMPOS</p> <!-- Apresenta o tema da loja. -->
+
+                <h1>Discos com<br><em>marcas,</em><br>memória<br>e alguma<br>poeira.</h1> <!-- Exibe o título principal. -->
+
+                <p class="descricao-hero">Garimpamos MPB, samba, bossa e tropicalismo como quem abre uma caixa de retratos. Cada chiado guarda um pedaço de vida.</p> <!-- Apresenta a proposta da loja. -->
+
+                <a class="botao-principal" href="#discos">EXPLORAR O ACERVO <span>→</span></a> <!-- Cria o botão para explorar os produtos. -->
+
+                <div class="rotacoes"> <!-- Agrupa a informação sobre os discos. -->
+                    <strong>33⅓</strong> <!-- Exibe a rotação de um LP. -->
+                    <span>ROTAÇÕES, MUITAS VIDAS<br>E HISTÓRIAS SEM FIM</span> <!-- Explica a informação. -->
+                </div> <!-- Encerra as informações de rotação. -->
+
+            </div> <!-- Encerra os textos do hero. -->
+
+            <div class="hero-imagem"> <!-- Cria o painel de imagem principal. -->
+
+                <img src="https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=1400&q=85" alt="Coleção de discos de vinil em uma loja de música"> <!-- Exibe uma fotografia temática. -->
+
+                <span class="selo-garimpo">garimpo<br><strong>à mão</strong></span> <!-- Exibe o selo sobre a fotografia. -->
+
+                <p>Para quem ainda escuta o lado B.</p> <!-- Adiciona uma legenda à fotografia. -->
+
+            </div> <!-- Encerra o painel de imagem. -->
+
+        </section> <!-- Encerra a apresentação principal. -->
+
+        <div class="faixa-generos"> <!-- Cria a faixa de estilos musicais. -->
+            <span>MPB</span> <!-- Categoria MPB. -->
+            <span>◆</span> <!-- Separador decorativo. -->
+            <span>Samba</span> <!-- Categoria Samba. -->
+            <span>◆</span> <!-- Separador decorativo. -->
+            <span>Bossa Nova</span> <!-- Categoria Bossa Nova. -->
+            <span>◆</span> <!-- Separador decorativo. -->
+            <span>Tropicalismo</span> <!-- Categoria Tropicalismo. -->
+            <span>◆</span> <!-- Separador decorativo. -->
+            <span>Choro</span> <!-- Categoria Choro. -->
+            <span>◆</span> <!-- Separador decorativo. -->
+            <span>Brasilidades</span> <!-- Categoria Brasilidades. -->
+        </div> <!-- Encerra a faixa de gêneros. -->
+
+        <section class="vitrine" id="discos"> <!-- Inicia a vitrine de produtos. -->
+
+            <div class="cabecalho-secao"> <!-- Agrupa o título e a descrição da vitrine. -->
+
+                <div> <!-- Agrupa o título da seção. -->
+                    <p class="sobretitulo">ACHADOS EM CAIXAS, ESTANTES E MEMÓRIAS</p> <!-- Pequeno título da seção. -->
+                    <h2>Recém-chegados ao balcão</h2> <!-- Título principal da vitrine. -->
+                </div> <!-- Encerra o agrupamento do título. -->
+
+                <p class="texto-lateral">Pequenos tesouros da música brasileira,<br>com marcas do tempo e muito som pela frente.</p> <!-- Texto auxiliar da seção. -->
+
+            </div> <!-- Encerra o cabeçalho da vitrine. -->
+
+            <div class="grade-discos" id="garimpo"> <!-- Cria a grade com os seis produtos. -->
+
+<!-- PRODUTO 1 -->
+<article class="produto">
+    <div class="moldura-capa">
+        <span class="etiqueta">ROCK NACIONAL</span>
+        <img src="https://www.vagalume.com.br/titas/discografia/a-melhor-banda-de-todos-os-tempos-da-ultima-semana.webp" alt="Capa do álbum A Melhor Banda de Todos os Tempos da Última Semana, dos Titãs">
+    </div>
+    <div class="dados-produto">
+        <div><span>TITÃS</span><strong>R$ 189,00</strong></div>
+        <h3>Epitáfio</h3>
+        <small>LP · 2001 · Álbum: A Melhor Banda de Todos os Tempos da Última Semana</small>
+        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+    </div>
+</article>
+
+<!-- PRODUTO 2 -->
+<article class="produto">
+    <div class="moldura-capa">
+        <span class="etiqueta">MPB</span>
+        <img src="https://cdn.immub.org/capas/32864/thumbnails/m_32864ca.jpg" alt="Capa do álbum Essa Boneca Tem Manual, de Vanessa da Mata">
+    </div>
+    <div class="dados-produto">
+        <div><span>VANESSA DA MATA</span><strong>R$ 159,00</strong></div>
+        <h3>Ai, Ai, Ai</h3>
+        <small>CD · 2004 · Álbum: Essa Boneca Tem Manual</small>
+        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+    </div>
+</article>
+
+<!-- PRODUTO 3 -->
+<article class="produto">
+    <div class="moldura-capa">
+        <span class="etiqueta">CLÁSSICO</span>
+        <img src="https://cdn.immub.org/capas/4524/thumbnails/m_4524ca.jpg" alt="Capa do álbum A Tua Presença, de Maria Bethânia">
+    </div>
+    <div class="dados-produto">
+        <div><span>MARIA BETHÂNIA</span><strong>R$ 219,00</strong></div>
+        <h3>Jesus Cristo</h3>
+        <small>LP · 1971 · Álbum: A Tua Presença</small>
+        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+    </div>
+</article>
+
+<!-- PRODUTO 4 -->
+<article class="produto">
+    <div class="moldura-capa">
+        <span class="etiqueta">SAMBA</span>
+        <img src="https://cdn.immub.org/capas/905/thumbnails/m_905ca.jpg" alt="Capa do álbum Agepê, de 1985">
+    </div>
+    <div class="dados-produto">
+        <div><span>AGEPÊ</span><strong>R$ 179,00</strong></div>
+        <h3>Atalhos</h3>
+        <small>LP · 1985 · Álbum: Agepê</small>
+        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+    </div>
+</article>
+
+<!-- PRODUTO 5 -->
+<article class="produto">
+    <div class="moldura-capa">
+        <span class="etiqueta">MPB</span>
+        <img src="https://www.vagalume.com.br/marina-lima/discografia/marina-lima.webp" alt="Capa do álbum Marina Lima, de 1991">
+    </div>
+    <div class="dados-produto">
+        <div><span>MARINA LIMA</span><strong>R$ 169,00</strong></div>
+        <h3>Não Sei Dançar</h3>
+        <small>LP · 1991 · Álbum: Marina Lima</small>
+        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+    </div>
+</article>
+
+<!-- PRODUTO 6 -->
+<article class="produto">
+    <div class="moldura-capa">
+        <span class="etiqueta">ROCK BRASILEIRO</span>
+        <img src="https://akamai.sscdn.co/uploadfile/letras/albuns/9/2/7/c/1846371688390891.jpg" alt="Capa do álbum Lança Perfume, de Rita Lee">
+    </div>
+    <div class="dados-produto">
+        <div><span>RITA LEE</span><strong>R$ 199,00</strong></div>
+        <h3>Lança Perfume</h3>
+        <small>LP · 1980 · Álbum: Rita Lee</small>
+        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+    </div>
+</article>
+
+                <article class="produto"> <!-- Inicia o primeiro produto. -->
+                    <div class="moldura-capa"> <!-- Cria a moldura da capa. -->
+                        <span class="etiqueta">CLÁSSICO</span> <!-- Etiqueta decorativa. -->
+                        <img src="https://cdn.immub.org/capas/94338/thumbnails/m_94338ca.jpg" alt="Capa do álbum Toda Forma de Amor, de Lulu Santos"> <!-- Capa de Lulu Santos. -->
+                    </div> <!-- Encerra a moldura. -->
+                    <div class="dados-produto"> <!-- Agrupa as informações do produto. -->
+                        <div><span>LULU SANTOS</span><strong>R$ 189,00</strong></div> <!-- Exibe artista e preço. -->
+                        <h3>Toda Forma de Amor</h3> <!-- Nome da música. -->
+                        <small>LP · 1988 · Álbum: Toda Forma de Amor</small> <!-- Informações do álbum. -->
+                        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+                    </div> <!-- Encerra as informações. -->
+                </article> <!-- Encerra o primeiro produto. -->
+
+                <article class="produto"> <!-- Inicia o segundo produto. -->
+                    <div class="moldura-capa"> <!-- Cria a moldura da capa. -->
+                        <span class="etiqueta">MPB</span> <!-- Etiqueta decorativa. -->
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8a/87/33/8a87332b-3227-70c1-3e30-f6e88b819867/602537148608.jpg/1000x1000bb.jpg" alt="Capa do álbum Rua dos Amores, de Djavan"> <!-- Capa de Djavan. -->
+                    </div> <!-- Encerra a moldura. -->
+                    <div class="dados-produto"> <!-- Agrupa as informações do produto. -->
+                        <div><span>DJAVAN</span><strong>R$ 189,00</strong></div> <!-- Exibe artista e preço. -->
+                        <h3>Vive</h3> <!-- Nome da música. -->
+                        <small>LP · 2012 · Álbum: Rua dos Amores</small> <!-- Informações do álbum. -->
+                        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+                    </div> <!-- Encerra as informações. -->
+                </article> <!-- Encerra o segundo produto. -->
+
+                <article class="produto"> <!-- Inicia o terceiro produto. -->
+                    <div class="moldura-capa"> <!-- Cria a moldura da capa. -->
+                        <span class="etiqueta">RECENTE</span> <!-- Etiqueta decorativa. -->
+                        <img src="https://ggm-wp.nyc3.digitaloceanspaces.com/uploads/2021/12/Marisa-Monte_Portas_CD-Cover_SM.jpg" alt="Capa do álbum Portas, de Marisa Monte"> <!-- Capa de Marisa Monte. -->
+                    </div> <!-- Encerra a moldura. -->
+                    <div class="dados-produto"> <!-- Agrupa as informações do produto. -->
+                        <div><span>MARISA MONTE</span><strong>R$ 189,00</strong></div> <!-- Exibe artista e preço. -->
+                        <h3>Totalmente Seu</h3> <!-- Nome da música. -->
+                        <small>LP · 2021 · Álbum: Portas</small> <!-- Informações do álbum. -->
+                        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+                    </div> <!-- Encerra as informações. -->
+                </article> <!-- Encerra o terceiro produto. -->
+
+                <article class="produto"> <!-- Inicia o quarto produto. -->
+                    <div class="moldura-capa"> <!-- Cria a moldura da capa. -->
+                        <span class="etiqueta">CLÁSSICO</span> <!-- Etiqueta decorativa. -->
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/14/75/21/1475213d-2015-4517-f1a8-8c88bc0232c4/00731451022029.rgb.jpg/800x800cc.jpg" alt="Capa do álbum Minha Voz, de Gal Costa"> <!-- Capa de Gal Costa. -->
+                    </div> <!-- Encerra a moldura. -->
+                    <div class="dados-produto"> <!-- Agrupa as informações do produto. -->
+                        <div><span>GAL COSTA</span><strong>R$ 189,00</strong></div> <!-- Exibe artista e preço. -->
+                        <h3>Dom de Iludir</h3> <!-- Nome da música. -->
+                        <small>LP · 1982 · Álbum: Minha Voz</small> <!-- Informações do álbum. -->
+                        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+                    </div> <!-- Encerra as informações. -->
+                </article> <!-- Encerra o quarto produto. -->
+
+                <article class="produto"> <!-- Inicia o quinto produto. -->
+                    <div class="moldura-capa"> <!-- Cria a moldura da capa. -->
+                        <span class="etiqueta">RARO</span> <!-- Etiqueta decorativa. -->
+                        <img src="https://altamont.pt/wp-content/uploads/2018/02/Raul-Seixas-Krig-Ha-bandolo-e1517783979602.jpg" alt="Capa do álbum Krig-ha, Bandolo!, de Raul Seixas"> <!-- Capa de Raul Seixas. -->
+                    </div> <!-- Encerra a moldura. -->
+                    <div class="dados-produto"> <!-- Agrupa as informações do produto. -->
+                        <div><span>RAUL SEIXAS</span><strong>R$ 189,00</strong></div> <!-- Exibe artista e preço. -->
+                        <h3>Mosca na Sopa</h3> <!-- Nome da música. -->
+                        <small>LP · 1973 · Álbum: Krig-ha, Bandolo!</small> <!-- Informações do álbum. -->
+                        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+                    </div> <!-- Encerra as informações. -->
+                </article> <!-- Encerra o quinto produto. -->
+
+                <article class="produto"> <!-- Inicia o sexto produto. -->
+                    <div class="moldura-capa"> <!-- Cria a moldura da capa. -->
+                        <span class="etiqueta">TROPICALISMO</span> <!-- Etiqueta decorativa. -->
+                        <img src="https://mais.opovo.com.br/_midias/jpg/2022/08/16/11-19443993.jpg" alt="Capa do álbum Tropicália ou Panis et Circencis"> <!-- Capa do álbum coletivo. -->
+                    </div> <!-- Encerra a moldura. -->
+                    <div class="dados-produto"> <!-- Agrupa as informações do produto. -->
+                        <div><span>GAL COSTA</span><strong>R$ 189,00</strong></div> <!-- Exibe artista e preço. -->
+                        <h3>Baby</h3> <!-- Nome da música. -->
+                        <small>LP · 1968 · Álbum: Tropicália ou Panis et Circencis</small> <!-- Informações do álbum. -->
+                        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+                    </div> <!-- Encerra as informações. -->
+                </article> <!-- Encerra o sexto produto. -->
+
+            </div> <!-- Encerra a grade de produtos. -->
+
+        </section> <!-- Encerra a vitrine. -->
+        <section class="carrinho" id="carrinho">
+
+    <h2>Seu carrinho</h2>
+
+            <div id="itens-carrinho">
+        <p>Seu carrinho está vazio.</p>
+            </div>
+
+            <div class="resumo-carrinho">
+        <strong>
+            Total: R$ <span id="total-carrinho">0,00</span>
+        </strong>
+
+        <button id="finalizar-compra">Comprar itens</button>
+            </div>
+            <p id="feedback-compra" class="feedback-compra" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="manifesto" id="historia"> <!-- Cria a seção sobre a história da loja. -->
+
+            <div class="manifesto-numero">33⅓</div> <!-- Destaca a rotação do LP. -->
+
+            <div> <!-- Agrupa o título da história. -->
+                <p class="sobretitulo">NOSSO RITUAL</p> <!-- Pequeno título da seção. -->
+                <h2>Antes do disco,<br>vem a história.</h2> <!-- Título da seção. -->
+            </div> <!-- Encerra o agrupamento. -->
+
+            <div class="manifesto-texto"> <!-- Agrupa os textos institucionais. -->
+                <p>Um bom disco nunca chega vazio. Traz domingos na sala, mudanças de endereço, amores antigos e nomes escritos na contracapa.</p> <!-- Primeiro parágrafo. -->
+                <p>Não apagamos o tempo. Limpamos com cuidado, ouvimos os dois lados e contamos com honestidade cada marca que encontramos.</p> <!-- Segundo parágrafo. -->
+                <a href="#contato">CONHEÇA NOSSO PROCESSO →</a> <!-- Link para o contato. -->
+            </div> <!-- Encerra os textos institucionais. -->
+
+        </section> <!-- Encerra a seção história. -->
+
+    </main> <!-- Encerra o conteúdo principal. -->
+
+    <footer class="rodape" id="contato"> <!-- Cria o rodapé da loja. -->
+
+        <div class="rodape-conteudo"> <!-- Organiza o conteúdo do rodapé. -->
+
+            <div> <!-- Agrupa a chamada principal. -->
+                <p class="sobretitulo">O GARIMPO COMEÇA PRIMEIRO POR AQUI</p> <!-- Pequeno título do rodapé. -->
+                <h2>Discos raros.<br>Histórias boas.<br>Sem ruído.</h2> <!-- Frase de destaque. -->
+            </div> <!-- Encerra a chamada principal. -->
+
+            <div class="newsletter"> <!-- Cria a área de inscrição. -->
+                <p>Entre para o clube e receba novidades do acervo, seleções especiais e conteúdo sobre música brasileira.</p> <!-- Explica a newsletter. -->
+                <form action="" method="POST">
+    {% csrf_token %}
+
+    <input type="email" name="email" placeholder="Seu e-mail">
+
+    <button type="submit">Entrar</button>
+    </form>
+                <small>Sem spam. Só música boa, uma vez por semana.</small> <!-- Exibe uma observação. -->
+            </div> <!-- Encerra a newsletter. -->
+
+        </div> <!-- Encerra o conteúdo do rodapé. -->
+
+        <div class="rodape-final"> <!-- Cria a parte inferior do rodapé. -->
+
+            <a class="marca" href="#inicio"> <!-- Link para o início da página. -->
+                <span class="marca-disco"><span></span></span> <!-- Símbolo da marca. -->
+                <span class="marca-nome">DISCOS E<br>DEVANEIOS</span> <!-- Nome da loja. -->
+            </a> <!-- Encerra a marca. -->
+
+            <p>Discos brasileiros, escolhidos com calma.</p> <!-- Assinatura da loja. -->
+
+            <nav> <!-- Inicia os links inferiores. -->
+                <a href="#discos">Acervo</a> <!-- Link para os discos. -->
+                <a href="#historia">Sobre</a> <!-- Link para a história. -->
+                <a href="#contato">Contato</a> <!-- Link para o contato. -->
+            </nav> <!-- Encerra os links. -->
+
+            <small>© 2026 Discos e Devaneios</small> <!-- Direitos autorais. -->
+
+        </div> <!-- Encerra a parte inferior. -->
+
+    </footer> <!-- Encerra o rodapé. -->
+
+<script>
+
+const botoes = document.querySelectorAll(".adicionar-carrinho");
+const listaCarrinho = document.getElementById("itens-carrinho");
+const contador = document.getElementById("contador-carrinho");
+const totalCarrinho = document.getElementById("total-carrinho");
+const feedbackCompra = document.getElementById("feedback-compra");
+
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+function salvarCarrinho() {
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+}
+
+function atualizarCarrinho() {
+    listaCarrinho.innerHTML = "";
+
+    let total = 0;
+    let quantidade = 0;
+
+    if (carrinho.length === 0) {
+        listaCarrinho.innerHTML = "<p>Seu carrinho está vazio.</p>";
+    }
+
+    carrinho.forEach((produto, indice) => {
+        total += produto.preco * produto.quantidade;
+        quantidade += produto.quantidade;
+
+        const item = document.createElement("div");
+        item.className = "item-carrinho";
+
+        item.innerHTML = `
+            <div>
+                <strong>${produto.nome}</strong>
+                <p>R$ ${produto.preco.toFixed(2).replace(".", ",")}</p>
+            </div>
+
+            <div>
+                <button class="diminuir" data-indice="${indice}">−</button>
+                <span>${produto.quantidade}</span>
+                <button class="aumentar" data-indice="${indice}">+</button>
+                <button class="remover" data-indice="${indice}">Remover</button>
+            </div>
+        `;
+
+        listaCarrinho.appendChild(item);
+    });
+
+    contador.textContent = quantidade;
+    totalCarrinho.textContent = total.toFixed(2).replace(".", ",");
+
+    salvarCarrinho();
+}
+
+// ADICIONAR PRODUTOS E MOSTRAR FEEDBACK
+
+botoes.forEach(botao => {
+    botao.addEventListener("click", () => {
+        const produto = botao.closest(".produto");
+
+        const nome = produto.querySelector("h3").textContent;
+        const precoTexto = produto.querySelector("strong").textContent;
+
+        const preco = Number(
+            precoTexto.replace("R$", "").replace(".", "").replace(",", ".").trim()
+        );
+
+        const existente = carrinho.find(item => item.nome === nome);
+
+        if (existente) {
+            existente.quantidade++;
+        } else {
+            carrinho.push({
+                nome: nome,
+                preco: preco,
+                quantidade: 1
+            });
+        }
+
+        atualizarCarrinho();
+
+        const produtoAtualizado = carrinho.find(item => item.nome === nome);
+
+        let mensagem = produto.querySelector(".feedback-adicao");
+
+        if (!mensagem) {
+            mensagem = document.createElement("p");
+            mensagem.className = "feedback-adicao";
+            mensagem.setAttribute("role", "status");
+            mensagem.setAttribute("aria-live", "polite");
+            botao.insertAdjacentElement("afterend", mensagem);
+        }
+
+        mensagem.textContent =
+            "✓ " + nome + " adicionado! " +
+            produtoAtualizado.quantidade + " unidade(s) deste disco. " +
+            "Carrinho: " + contador.textContent + " item(ns).";
+    });
+});
+
+// ALTERAR OU REMOVER QUANTIDADES
+
+listaCarrinho.addEventListener("click", event => {
+    const indice = Number(event.target.dataset.indice);
+
+    if (event.target.classList.contains("aumentar")) {
+        carrinho[indice].quantidade++;
+    }
+
+    if (event.target.classList.contains("diminuir")) {
+        carrinho[indice].quantidade--;
+
+        if (carrinho[indice].quantidade <= 0) {
+            carrinho.splice(indice, 1);
+        }
+    }
+
+    if (event.target.classList.contains("remover")) {
+        carrinho.splice(indice, 1);
+    }
+
+    atualizarCarrinho();
+});
+
+// FINALIZAR COMPRA COM MENSAGEM PRÓXIMA AO BOTÃO
+
+document.getElementById("finalizar-compra").addEventListener("click", () => {
+    if (carrinho.length === 0) {
+        feedbackCompra.hidden = false;
+        feedbackCompra.textContent = "Seu carrinho está vazio. Adicione algum disco antes de comprar.";
+        return;
+    }
+
+    const nomes = carrinho.map(produto => produto.nome).join(", ");
+    const total = carrinho.reduce(
+        (soma, produto) => soma + produto.preco * produto.quantidade, 0
+    );
+
+    carrinho = [];
+    atualizarCarrinho();
+
+    feedbackCompra.hidden = false;
+    feedbackCompra.innerHTML =
+        "✓ Compra finalizada com sucesso!<br>" +
+        "Discos: " + nomes + "<br>" +
+        "Total do pedido: R$ " + total.toFixed(2).replace(".", ",") +
+        "<br>Obrigado por escolher a Discos & Devaneios!";
+    
+    feedbackCompra.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+// ATUALIZAR O CARRINHO AO ABRIR A PÁGINA
+
+atualizarCarrinho();
+</script>
+
+<div class="modal-compra" id="modal-compra">
+    
+</div>
+</body> <!-- Encerra o conteúdo visível. -->
+</html> <!-- Encerra o documento HTML. -->

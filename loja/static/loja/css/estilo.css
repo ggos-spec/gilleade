@@ -1,0 +1,879 @@
+/* Define as cores, fontes e medidas reutilizadas em toda a página. */
+:root { /* Inicia as variáveis globais do site. */
+    --papel: #f3e2c3; /* Cor de fundo semelhante a papel envelhecido. */
+    --papel-claro: #f8edda; /* Tom claro usado nos detalhes. */
+    --marrom: #382515; /* Marrom escuro principal. */
+    --caramelo: #96744b; /* Caramelo usado nos destaques. */
+    --linha: rgba(56, 37, 21, .3); /* Cor suave para bordas e divisórias. */
+    --titulo: 'Special Elite', Georgia, serif; /* Fonte de aparência datilografada. */
+    --texto: 'Work Sans', Arial, sans-serif; /* Fonte simples para leitura. */
+    --mono: 'DM Mono', monospace; /* Fonte monoespaçada para pequenos rótulos. */
+} /* Encerra as variáveis. */
+
+/* Remove margens padrão e calcula dimensões de forma previsível. */
+* {
+    box-sizing: border-box; /* Inclui bordas e preenchimentos na largura dos elementos. */
+}
+
+html {
+    scroll-behavior: smooth; /* Faz os links internos deslizarem suavemente. */
+}
+
+body {
+    margin: 0; /* Remove a margem padrão do navegador. */
+    background: var(--papel); /* Define o fundo da página. */
+    color: var(--marrom); /* Define a cor padrão dos textos. */
+    font-family: var(--texto); /* Define a fonte principal. */
+}
+
+a {
+    color: inherit; /* Mantém a cor dos links igual ao texto ao redor. */
+}
+
+/* Faixa fina de aviso no topo. */
+.aviso-topo {
+    padding: 9px 15px; /* Cria espaço interno na faixa. */
+    background: var(--marrom); /* Define o fundo escuro. */
+    color: var(--papel-claro); /* Define a cor do texto. */
+    text-align: center; /* Centraliza o aviso. */
+    font: 10px var(--mono); /* Define tamanho e fonte. */
+    letter-spacing: .04em; /* Aumenta um pouco o espaçamento das letras. */
+}
+
+/* Cabeçalho com marca, navegação e pesquisa. */
+.cabecalho {
+    min-height: 94px; /* Define a altura mínima do cabeçalho. */
+    padding: 18px 5%; /* Cria espaço interno. */
+    display: flex; /* Organiza os elementos lado a lado. */
+    align-items: center; /* Centraliza os elementos verticalmente. */
+    justify-content: space-between; /* Distribui os elementos horizontalmente. */
+    gap: 25px; /* Cria espaço entre os elementos. */
+    border-bottom: 1px dashed var(--linha); /* Adiciona uma linha inferior tracejada. */
+}
+
+.marca {
+    display: flex; /* Organiza símbolo e nome lado a lado. */
+    align-items: center; /* Centraliza os elementos verticalmente. */
+    gap: 12px; /* Cria espaço entre símbolo e nome. */
+    text-decoration: none; /* Remove o sublinhado do link. */
+    flex-shrink: 0; /* Impede que a marca seja comprimida. */
+}
+
+.marca-disco {
+    width: 45px; /* Define a largura do símbolo. */
+    height: 45px; /* Define a altura do símbolo. */
+    border: 1.5px solid var(--marrom); /* Desenha a borda circular. */
+    border-radius: 50%; /* Transforma o elemento em círculo. */
+    display: grid; /* Ativa o posicionamento em grade. */
+    place-items: center; /* Centraliza o centro do disco. */
+    background: repeating-radial-gradient(circle, transparent 0 4px, rgba(56,37,21,.2) 5px 6px); /* Desenha os sulcos do vinil. */
+}
+
+.marca-disco span {
+    width: 8px; /* Define a largura do centro. */
+    height: 8px; /* Define a altura do centro. */
+    border: 1px solid var(--marrom); /* Desenha a borda central. */
+    border-radius: 50%; /* Transforma o centro em círculo. */
+    background: var(--papel); /* Define a cor do centro. */
+}
+
+.marca-nome {
+    font: 14px/1.05 var(--titulo); /* Formata o nome da loja. */
+}
+
+.menu-principal {
+    display: flex; /* Organiza os links lado a lado. */
+    justify-content: center; /* Centraliza a navegação. */
+    gap: 30px; /* Cria espaço entre os links. */
+}
+
+.menu-principal a,
+.rodape-final nav a {
+    text-decoration: none; /* Remove o sublinhado. */
+    font-size: 13px; /* Define o tamanho dos links. */
+}
+
+.menu-principal a:hover,
+.rodape-final nav a:hover {
+    opacity: .6; /* Suaviza os links ao passar o mouse. */
+}
+
+.pesquisa {
+    display: flex; /* Organiza campo e botão lado a lado. */
+    align-items: center; /* Centraliza os elementos verticalmente. */
+    border-bottom: 1px solid var(--marrom); /* Desenha a linha da pesquisa. */
+}
+
+.pesquisa input {
+    width: 145px; /* Define a largura do campo. */
+    padding: 8px 4px; /* Cria espaço interno. */
+    border: 0; /* Remove a borda padrão. */
+    outline: 0; /* Remove o contorno ao clicar. */
+    background: transparent; /* Deixa o fundo transparente. */
+    font: 12px var(--texto); /* Define a fonte do campo. */
+}
+
+.pesquisa button {
+    border: 0; /* Remove a borda do botão. */
+    background: transparent; /* Deixa o fundo transparente. */
+    color: var(--marrom); /* Define a cor do botão. */
+    font-size: 23px; /* Define o tamanho do símbolo. */
+    cursor: pointer; /* Mostra que o botão pode ser clicado. */
+}
+
+/* Apresentação principal dividida em texto e fotografia. */
+.hero {
+    min-height: 650px; /* Define a altura mínima da apresentação. */
+    padding: 30px 4.5% 35px 7%; /* Define os espaços internos. */
+    display: grid; /* Ativa o sistema de grade. */
+    grid-template-columns: .9fr 1.1fr; /* Define duas colunas de tamanhos diferentes. */
+    gap: 5%; /* Cria espaço entre as colunas. */
+}
+
+.hero-texto {
+    position: relative; /* Permite posicionar elementos dentro do texto. */
+    display: flex; /* Organiza os elementos verticalmente. */
+    flex-direction: column; /* Coloca os elementos em coluna. */
+    align-items: flex-start; /* Alinha os elementos à esquerda. */
+    padding-top: 65px; /* Afasta o conteúdo do topo. */
+}
+
+.selo-hero {
+    position: absolute; /* Posiciona o selo livremente. */
+    top: 20px; /* Define a distância do topo. */
+    right: 5%; /* Define a distância da direita. */
+    padding: 10px 14px; /* Cria espaço interno. */
+    border: 1px solid var(--caramelo); /* Desenha a borda do selo. */
+    color: var(--caramelo); /* Define a cor do texto. */
+    font: 10px var(--mono); /* Define a fonte do selo. */
+    text-transform: uppercase; /* Transforma o texto em maiúsculas. */
+    transform: rotate(6deg); /* Inclina o selo levemente. */
+}
+
+.sobretitulo {
+    color: var(--caramelo); /* Define a cor dos pequenos títulos. */
+    font: 10px/1.6 var(--mono); /* Define fonte e altura da linha. */
+    letter-spacing: .1em; /* Aumenta o espaçamento das letras. */
+}
+
+.hero h1 {
+    margin: 15px 0 0; /* Define o espaço externo do título. */
+    font: 400 clamp(54px, 5.7vw, 88px)/.98 var(--titulo); /* Define tamanho e fonte responsivos. */
+    letter-spacing: -.06em; /* Aproxima um pouco as letras. */
+}
+
+.hero h1 em {
+    color: var(--caramelo); /* Destaca a palavra em itálico. */
+}
+
+.descricao-hero {
+    max-width: 440px; /* Limita a largura do texto. */
+    margin: 28px 0 0; /* Cria espaço acima da descrição. */
+    font: 16px/1.7 var(--titulo); /* Define fonte e espaçamento das linhas. */
+}
+
+.botao-principal {
+    width: 235px; /* Define a largura do botão. */
+    margin-top: 30px; /* Afasta o botão do texto. */
+    padding: 19px 22px; /* Cria espaço interno. */
+    display: flex; /* Organiza texto e seta lado a lado. */
+    justify-content: space-between; /* Separa texto e seta. */
+    background: var(--marrom); /* Define o fundo escuro. */
+    color: var(--papel-claro); /* Define a cor do texto. */
+    text-decoration: none; /* Remove o sublinhado. */
+    font: 10px var(--mono); /* Define a fonte. */
+    letter-spacing: .08em; /* Aumenta o espaçamento das letras. */
+}
+
+.botao-principal:hover {
+    background: var(--caramelo); /* Muda a cor ao passar o mouse. */
+}
+
+.rotacoes {
+    display: flex; /* Organiza os elementos lado a lado. */
+    align-items: center; /* Centraliza verticalmente. */
+    gap: 15px; /* Cria espaço entre os elementos. */
+    margin-top: auto; /* Empurra a informação para a parte inferior. */
+    padding-top: 30px; /* Cria espaço acima da informação. */
+}
+
+.rotacoes strong {
+    color: var(--caramelo); /* Destaca o número 33⅓. */
+    font: 38px var(--titulo); /* Define o tamanho e a fonte. */
+}
+
+.rotacoes span {
+    padding-left: 15px; /* Cria espaço à esquerda. */
+    border-left: 1px solid var(--linha); /* Desenha uma linha separadora. */
+    font: 9px/1.5 var(--texto); /* Formata a explicação. */
+}
+
+.hero-imagem {
+    min-height: 570px; /* Define a altura mínima da imagem. */
+    position: relative; /* Permite posicionar elementos sobre a imagem. */
+    padding: 9px; /* Cria a moldura interna. */
+    background: var(--caramelo); /* Define a cor da moldura. */
+    box-shadow: 5px 6px 0 rgba(56,37,21,.15); /* Adiciona uma sombra discreta. */
+}
+
+.hero-imagem img {
+    width: 100%; /* Ocupa toda a largura disponível. */
+    height: 100%; /* Ocupa toda a altura disponível. */
+    min-height: 570px; /* Mantém a altura mínima. */
+    display: block; /* Remove espaços indesejados da imagem. */
+    object-fit: cover; /* Preenche o espaço sem deformar a fotografia. */
+    filter: sepia(.35) brightness(.68); /* Aplica aparência envelhecida. */
+}
+
+.hero-imagem p {
+    position: absolute; /* Posiciona a legenda sobre a imagem. */
+    bottom: 22px; /* Define a distância da parte inferior. */
+    left: 25px; /* Define a distância da esquerda. */
+    color: white; /* Define a cor da legenda. */
+    font: 15px var(--titulo); /* Define a fonte da legenda. */
+}
+
+.selo-garimpo {
+    position: absolute; /* Posiciona o selo sobre a fotografia. */
+    top: 28px; /* Define a distância do topo. */
+    right: 28px; /* Define a distância da direita. */
+    width: 88px; /* Define a largura do selo. */
+    height: 88px; /* Define a altura do selo. */
+    display: grid; /* Ativa a grade. */
+    align-content: center; /* Centraliza o conteúdo verticalmente. */
+    border: 1px dashed var(--marrom); /* Desenha uma borda tracejada. */
+    border-radius: 50%; /* Transforma o selo em círculo. */
+    background: var(--papel); /* Define o fundo do selo. */
+    text-align: center; /* Centraliza o texto. */
+    font: 11px var(--titulo); /* Define a fonte. */
+}
+
+.selo-garimpo strong {
+    font-size: 17px; /* Aumenta o texto principal do selo. */
+}
+
+/* Faixa horizontal com os gêneros musicais. */
+.faixa-generos {
+    padding: 14px 4%; /* Cria espaço interno. */
+    display: flex; /* Organiza os gêneros lado a lado. */
+    align-items: center; /* Centraliza verticalmente. */
+    justify-content: space-around; /* Distribui os gêneros pela faixa. */
+    gap: 12px; /* Cria espaço entre os itens. */
+    background: var(--caramelo); /* Define o fundo caramelo. */
+    color: var(--papel-claro); /* Define a cor dos textos. */
+    font: 11px var(--titulo); /* Define a fonte. */
+}
+
+/* Seção de produtos e título da vitrine. */
+.vitrine {
+    padding: 65px 5% 90px; /* Define o espaço externo da vitrine. */
+}
+
+.cabecalho-secao {
+    margin-bottom: 38px; /* Afasta o cabeçalho dos produtos. */
+    display: flex; /* Organiza os textos lado a lado. */
+    align-items: end; /* Alinha os textos pela parte inferior. */
+    justify-content: space-between; /* Separa título e descrição. */
+    gap: 25px; /* Cria espaço entre eles. */
+}
+
+.cabecalho-secao h2 {
+    margin: 8px 0 0; /* Define o espaço do título. */
+    font: 42px var(--titulo); /* Define o tamanho e a fonte. */
+}
+
+.texto-lateral {
+    color: var(--caramelo); /* Define a cor do texto auxiliar. */
+    font: italic 13px/1.5 var(--titulo); /* Define fonte e espaçamento. */
+}
+
+.grade-discos {
+    display: grid; /* Ativa a grade de produtos. */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Cria três colunas iguais. */
+    gap: 38px 22px; /* Define espaço entre linhas e colunas. */
+}
+
+.produto {
+    min-width: 0; /* Evita que o cartão ultrapasse a coluna. */
+}
+
+.moldura-capa {
+    position: relative; /* Permite posicionar a etiqueta. */
+    padding: 25px; /* Cria espaço ao redor da capa. */
+    background: #ad8c62; /* Define o fundo da moldura. */
+    border: 1px solid rgba(56,37,21,.3); /* Desenha uma borda discreta. */
+}
+
+.moldura-capa img {
+    width: 100%; /* Ocupa toda a largura da moldura. */
+    aspect-ratio: 1 / 1; /* Mantém a imagem quadrada. */
+    display: block; /* Remove espaços extras da imagem. */
+    object-fit: cover; /* Ajusta a capa sem deformá-la. */
+    box-shadow: 0 10px 18px rgba(56,37,21,.2); /* Adiciona sombra à capa. */
+}
+
+.etiqueta {
+    position: absolute; /* Posiciona a etiqueta sobre a moldura. */
+    z-index: 1; /* Mantém a etiqueta acima da imagem. */
+    top: 12px; /* Define a distância do topo. */
+    left: 10px; /* Define a distância da esquerda. */
+    padding: 5px 8px; /* Cria espaço interno. */
+    background: var(--papel); /* Define o fundo da etiqueta. */
+    border: 1px dashed var(--marrom); /* Desenha uma borda tracejada. */
+    font: 8px var(--mono); /* Define a fonte. */
+}
+
+.dados-produto {
+    padding-top: 10px; /* Separa as informações da moldura. */
+}
+
+.dados-produto div {
+    display: flex; /* Organiza artista e preço lado a lado. */
+    justify-content: space-between; /* Separa os dois elementos. */
+    gap: 10px; /* Cria espaço entre artista e preço. */
+}
+
+.dados-produto div span {
+    color: var(--caramelo); /* Define a cor do artista. */
+    font: 9px var(--mono); /* Define fonte e tamanho. */
+    letter-spacing: .08em; /* Aumenta o espaçamento das letras. */
+}
+
+.dados-produto div strong {
+    font: 12px var(--mono); /* Formata o preço. */
+    white-space: nowrap; /* Impede que o preço quebre de linha. */
+}
+
+.dados-produto h3 {
+    margin: 5px 0; /* Define o espaço do nome da música. */
+    font: 20px var(--titulo); /* Define a fonte e o tamanho. */
+}
+
+.dados-produto small {
+    color: var(--caramelo); /* Define a cor das informações do álbum. */
+    font: 9px var(--texto); /* Define a fonte e o tamanho. */
+}
+
+/* Seção editorial que apresenta a história da loja. */
+.manifesto {
+    padding: 100px 7%; /* Cria espaço interno. */
+    display: grid; /* Ativa o sistema de grade. */
+    grid-template-columns: 1fr 1.5fr 1.5fr; /* Cria três colunas. */
+    align-items: center; /* Centraliza os elementos verticalmente. */
+    gap: 45px; /* Cria espaço entre as colunas. */
+    background: repeating-linear-gradient(to bottom, #ead5b2 0 39px, #d9c39f 40px); /* Cria o fundo de papel pautado. */
+}
+
+.manifesto-numero {
+    color: var(--caramelo); /* Define a cor do número. */
+    font: 76px var(--titulo); /* Destaca o número 33⅓. */
+}
+
+.manifesto h2 {
+    margin: 8px 0 0; /* Define o espaço do título. */
+    font: 42px/1.05 var(--titulo); /* Formata o título editorial. */
+}
+
+.manifesto-texto {
+    max-width: 420px; /* Limita a largura dos parágrafos. */
+    font: 13px/1.8 var(--titulo); /* Define fonte e espaçamento. */
+}
+
+.manifesto-texto a {
+    display: inline-block; /* Permite aplicar margens e bordas. */
+    margin-top: 12px; /* Cria espaço acima do link. */
+    padding-bottom: 5px; /* Cria espaço abaixo do texto. */
+    border-bottom: 1px solid var(--marrom); /* Desenha uma linha inferior. */
+    text-decoration: none; /* Remove o sublinhado. */
+    font: 9px var(--mono); /* Define a fonte. */
+}
+
+/* Rodapé escuro com chamada e formulário. */
+.rodape {
+    background: var(--marrom); /* Aplica o fundo escuro. */
+    color: var(--papel-claro); /* Define a cor dos textos. */
+}
+
+.rodape-conteudo {
+    padding: 75px 7%; /* Cria espaço interno. */
+    display: grid; /* Ativa o sistema de grade. */
+    grid-template-columns: 1fr 1fr; /* Divide o rodapé em duas colunas. */
+    gap: 60px; /* Cria espaço entre as colunas. */
+}
+
+.rodape .sobretitulo {
+    color: #c5a77d; /* Clareia o pequeno título do rodapé. */
+}
+
+.rodape h2 {
+    margin: 10px 0 0; /* Define o espaço do título. */
+    font: 48px/1.05 var(--titulo); /* Formata a frase de destaque. */
+}
+
+.newsletter {
+    max-width: 430px; /* Limita a largura do formulário. */
+    align-self: center; /* Centraliza o formulário verticalmente. */
+    font: 13px/1.7 var(--titulo); /* Define a fonte. */
+}
+
+.newsletter form {
+    margin-top: 25px; /* Cria espaço acima do formulário. */
+    display: flex; /* Organiza campo e botão lado a lado. */
+    border-bottom: 1px solid var(--papel-claro); /* Desenha a linha inferior. */
+}
+
+.newsletter input {
+    width: 100%; /* Ocupa o espaço disponível. */
+    padding: 12px 0; /* Cria espaço interno. */
+    border: 0; /* Remove a borda padrão. */
+    outline: 0; /* Remove o contorno ao clicar. */
+    background: transparent; /* Deixa o fundo transparente. */
+    color: var(--papel-claro); /* Define a cor do texto. */
+    font: 13px var(--titulo); /* Define a fonte. */
+}
+
+.newsletter input::placeholder {
+    color: #c5a77d; /* Clareia o texto de exemplo. */
+}
+
+.newsletter button {
+    border: 0; /* Remove a borda do botão. */
+    background: transparent; /* Deixa o fundo transparente. */
+    color: var(--papel-claro); /* Define a cor da seta. */
+    font-size: 20px; /* Define o tamanho da seta. */
+    cursor: pointer; /* Mostra que o botão pode ser clicado. */
+}
+
+.newsletter small {
+    display: block; /* Faz a observação ocupar uma linha. */
+    margin-top: 12px; /* Cria espaço acima da observação. */
+    color: #c5a77d; /* Define a cor do texto. */
+    font: 9px var(--mono); /* Define a fonte. */
+}
+
+.rodape-final {
+    padding: 22px 5%; /* Cria espaço interno. */
+    display: flex; /* Organiza os elementos lado a lado. */
+    align-items: center; /* Centraliza verticalmente. */
+    justify-content: space-between; /* Distribui os elementos. */
+    gap: 20px; /* Cria espaço entre os elementos. */
+    border-top: 1px solid rgba(248,237,218,.2); /* Desenha uma linha superior. */
+}
+
+.rodape-final .marca-disco {
+    border-color: var(--papel-claro); /* Clareia a borda do símbolo. */
+}
+
+.rodape-final .marca-disco span {
+    border-color: var(--papel-claro); /* Clareia o centro do símbolo. */
+    background: var(--marrom); /* Mantém o centro escuro. */
+}
+
+.rodape-final .marca-nome {
+    color: var(--papel-claro); /* Clareia o nome da loja. */
+}
+
+.rodape-final p {
+    color: #c5a77d; /* Define a cor da assinatura. */
+    font: italic 12px var(--titulo); /* Formata a assinatura. */
+}
+
+.rodape-final nav {
+    display: flex; /* Organiza os links lado a lado. */
+    gap: 20px; /* Cria espaço entre os links. */
+}
+
+.rodape-final nav a,
+.rodape-final small {
+    color: var(--papel-claro); /* Define a cor dos links e créditos. */
+    font-size: 10px; /* Define o tamanho dos textos. */
+}
+
+/* Ajustes para tablets e telas menores. */
+@media (max-width: 900px) { /* Aplica estas regras em telas de até 900 pixels. */
+
+    .cabecalho {
+        flex-wrap: wrap; /* Permite que o cabeçalho ocupe mais de uma linha. */
+    }
+
+    .menu-principal {
+        order: 3; /* Leva a navegação para uma linha própria. */
+        width: 100%; /* Ocupa toda a largura disponível. */
+    }
+
+    .hero {
+        grid-template-columns: 1fr 1fr; /* Equilibra as colunas da apresentação. */
+        padding-left: 5%; /* Ajusta o espaço à esquerda. */
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 7vw, 68px); /* Reduz o título em telas menores. */
+    }
+
+    .grade-discos {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Exibe dois produtos por linha. */
+    }
+
+    .manifesto {
+        grid-template-columns: 1fr 1fr; /* Reduz a seção editorial para duas colunas. */
+    }
+
+    .manifesto-numero {
+        grid-row: span 2; /* Faz o número ocupar duas linhas. */
+    }
+
+} /* Encerra os ajustes para tablets. */
+
+/* Ajustes para celulares. */
+@media (max-width: 600px) { /* Aplica estas regras em telas de até 600 pixels. */
+
+    .aviso-topo {
+        font-size: 8px; /* Reduz o aviso do topo. */
+    }
+
+    .cabecalho {
+        padding: 15px 5%; /* Reduz o espaço do cabeçalho. */
+    }
+
+    .menu-principal {
+        gap: 15px; /* Aproxima os links. */
+        flex-wrap: wrap; /* Permite quebrar os links em outra linha. */
+    }
+
+    .menu-principal a {
+        font-size: 11px; /* Reduz o tamanho dos links. */
+    }
+
+    .pesquisa {
+        display: none; /* Oculta a pesquisa para liberar espaço. */
+    }
+
+    .hero {
+        display: flex; /* Altera a apresentação para flexbox. */
+        flex-direction: column; /* Empilha texto e imagem. */
+        padding: 25px 5% 40px; /* Ajusta o espaço interno. */
+    }
+
+    .hero-texto {
+        min-height: 570px; /* Define espaço para o conteúdo textual. */
+        padding-top: 65px; /* Afasta o texto do topo. */
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 13vw, 76px); /* Ajusta o título à largura do celular. */
+    }
+
+    .descricao-hero {
+        font-size: 14px; /* Reduz a descrição. */
+    }
+
+    .hero-imagem,
+    .hero-imagem img {
+        min-height: 390px; /* Reduz a altura da fotografia. */
+    }
+
+    .faixa-generos {
+        justify-content: flex-start; /* Alinha os gêneros à esquerda. */
+        overflow-x: auto; /* Permite rolar os gêneros horizontalmente. */
+        white-space: nowrap; /* Impede que os gêneros quebrem de linha. */
+    }
+
+    .vitrine {
+        padding: 50px 5%; /* Reduz o espaço da vitrine. */
+    }
+
+    .cabecalho-secao {
+        align-items: flex-start; /* Alinha o conteúdo à esquerda. */
+        flex-direction: column; /* Empilha título e descrição. */
+    }
+
+    .cabecalho-secao h2 {
+        font-size: 32px; /* Reduz o título da vitrine. */
+    }
+
+    .grade-discos {
+        grid-template-columns: 1fr; /* Exibe um produto por linha. */
+        gap: 30px; /* Cria espaço entre os produtos. */
+    }
+
+    .moldura-capa {
+        padding: 22px; /* Ajusta a moldura da capa. */
+    }
+
+    .manifesto {
+        padding: 60px 7%; /* Reduz o espaço da seção. */
+        grid-template-columns: 1fr; /* Empilha os elementos da história. */
+        gap: 25px; /* Cria espaço entre os elementos. */
+    }
+
+    .manifesto-numero {
+        font-size: 60px; /* Reduz o número decorativo. */
+    }
+
+    .manifesto h2 {
+        font-size: 36px; /* Reduz o título da história. */
+    }
+
+    .rodape-conteudo {
+        padding: 55px 7%; /* Reduz o espaço do rodapé. */
+        grid-template-columns: 1fr; /* Empilha as colunas do rodapé. */
+        gap: 35px; /* Cria espaço entre as colunas. */
+    }
+
+    .rodape h2 {
+        font-size: 40px; /* Reduz a frase do rodapé. */
+    }
+
+    .rodape-final {
+        align-items: flex-start; /* Alinha os elementos à esquerda. */
+        flex-direction: column; /* Empilha os elementos inferiores. */
+    }
+
+} /* Encerra os ajustes para celulares. */
+
+/* Botão de adicionar ao carrinho */
+.adicionar-carrinho {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid var(--marrom);
+    background: transparent;
+    color: var(--marrom);
+    font: 10px var(--mono);
+    cursor: pointer;
+}
+
+.adicionar-carrinho:hover {
+    background: var(--marrom);
+    color: var(--papel-claro);
+}
+
+/* Link do carrinho no cabeçalho */
+.link-carrinho {
+    text-decoration: none;
+    font: 12px var(--mono);
+}
+
+/* Área do carrinho */
+.carrinho {
+    padding: 60px 5%;
+    border-top: 1px dashed var(--linha);
+}
+
+.carrinho h2 {
+    font: 36px var(--titulo);
+}
+
+.item-carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px dashed var(--linha);
+}
+
+.item-carrinho p {
+    font: 12px var(--mono);
+}
+
+.item-carrinho button {
+    padding: 8px 12px;
+    border: 1px solid var(--marrom);
+    background: transparent;
+    color: var(--marrom);
+    cursor: pointer;
+}
+
+.resumo-carrinho {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+#finalizar-compra {
+    padding: 15px 25px;
+    border: none;
+    background: var(--marrom);
+    color: var(--papel-claro);
+    font: 11px var(--mono);
+    cursor: pointer;
+}
+
+#finalizar-compra:hover {
+    background: var(--caramelo);
+}
+.link-carrinho {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.link-carrinho:hover {
+    color: #a47743;
+}
+
+.link-carrinho svg {
+    flex-shrink: 0;
+}
+.modal-compra {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(35, 25, 18, 0.75);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-compra.ativo {
+    display: flex;
+}
+
+.conteudo-modal {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 45px 35px;
+    background: #f4e3c4;
+    color: #2b211b;
+    border: 1px solid #b18b5e;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: aparecer-modal 0.35s ease;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: #2b211b;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.icone-confirmacao {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #8c6944;
+    border-radius: 50%;
+    color: #8c6944;
+    font-size: 28px;
+}
+
+.marca-modal {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #8c6944;
+    margin-bottom: 15px;
+}
+
+.conteudo-modal h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.mensagem-modal {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #5b4938;
+}
+
+.linha-decorativa {
+    width: 55px;
+    height: 1px;
+    background: #b18b5e;
+    margin: 25px auto;
+}
+
+.frase-modal {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #8c6944;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.botao-modal {
+    background: #2b211b;
+    color: #f4e3c4;
+    border: 1px solid #2b211b;
+    padding: 13px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.botao-modal:hover {
+    background: #8c6944;
+    border-color: #8c6944;
+}
+
+@keyframes aparecer-modal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FEEDBACK AO ADICIONAR UM DISCO */
+
+.feedback-adicao {
+    margin-top: 12px;
+    padding: 10px;
+    background: #e5d5b8;
+    border-left: 3px solid #8c6944;
+    color: #382515;
+    font: 11px/1.6 var(--mono);
+    animation: aparecer-feedback 0.3s ease;
+}
+
+/* FEEDBACK DE COMPRA FINALIZADA */
+
+.feedback-compra {
+    margin-top: 25px;
+    padding: 22px;
+    background: #e5d5b8;
+    border: 1px solid #b18b5e;
+    border-left: 4px solid #8c6944;
+    color: #382515;
+    font: 13px/1.9 var(--texto);
+    animation: aparecer-feedback 0.4s ease;
+}
+
+.feedback-compra[hidden] {
+    display: none;
+}
+
+@keyframes aparecer-feedback {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
