@@ -119,87 +119,27 @@
 
             <div class="grade-discos" id="garimpo"> <!-- Cria a grade com os seis produtos. -->
 
-<!-- PRODUTO 1 -->
+{% for produto in produtos %}
 <article class="produto">
     <div class="moldura-capa">
-        <span class="etiqueta">ROCK NACIONAL</span>
-        <img src="https://www.vagalume.com.br/titas/discografia/a-melhor-banda-de-todos-os-tempos-da-ultima-semana.webp" alt="Capa do álbum A Melhor Banda de Todos os Tempos da Última Semana, dos Titãs">
+        {% if produto.imagem %}
+        <img src="{% static produto.imagem %}" alt="{{ produto.nome }}">
+        {% endif %}
     </div>
+
     <div class="dados-produto">
-        <div><span>TITÃS</span><strong>R$ 189,00</strong></div>
-        <h3>Epitáfio</h3>
-        <small>LP · 2001 · Álbum: A Melhor Banda de Todos os Tempos da Última Semana</small>
-        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+        <h3>{{ produto.nome }}</h3>
+        <p>{{ produto.descricao }}</p>
+        <strong>R$ {{ produto.preco }}</strong>
+
+        <a href="/produto/{{ produto.id }}/">
+            Ver produto
+        </a>
     </div>
 </article>
-
-<!-- PRODUTO 2 -->
-<article class="produto">
-    <div class="moldura-capa">
-        <span class="etiqueta">MPB</span>
-        <img src="https://cdn.immub.org/capas/32864/thumbnails/m_32864ca.jpg" alt="Capa do álbum Essa Boneca Tem Manual, de Vanessa da Mata">
-    </div>
-    <div class="dados-produto">
-        <div><span>VANESSA DA MATA</span><strong>R$ 159,00</strong></div>
-        <h3>Ai, Ai, Ai</h3>
-        <small>CD · 2004 · Álbum: Essa Boneca Tem Manual</small>
-        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
-    </div>
-</article>
-
-<!-- PRODUTO 3 -->
-<article class="produto">
-    <div class="moldura-capa">
-        <span class="etiqueta">CLÁSSICO</span>
-        <img src="https://cdn.immub.org/capas/4524/thumbnails/m_4524ca.jpg" alt="Capa do álbum A Tua Presença, de Maria Bethânia">
-    </div>
-    <div class="dados-produto">
-        <div><span>MARIA BETHÂNIA</span><strong>R$ 219,00</strong></div>
-        <h3>Jesus Cristo</h3>
-        <small>LP · 1971 · Álbum: A Tua Presença</small>
-        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
-    </div>
-</article>
-
-<!-- PRODUTO 4 -->
-<article class="produto">
-    <div class="moldura-capa">
-        <span class="etiqueta">SAMBA</span>
-        <img src="https://cdn.immub.org/capas/905/thumbnails/m_905ca.jpg" alt="Capa do álbum Agepê, de 1985">
-    </div>
-    <div class="dados-produto">
-        <div><span>AGEPÊ</span><strong>R$ 179,00</strong></div>
-        <h3>Atalhos</h3>
-        <small>LP · 1985 · Álbum: Agepê</small>
-        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
-    </div>
-</article>
-
-<!-- PRODUTO 5 -->
-<article class="produto">
-    <div class="moldura-capa">
-        <span class="etiqueta">MPB</span>
-        <img src="https://www.vagalume.com.br/marina-lima/discografia/marina-lima.webp" alt="Capa do álbum Marina Lima, de 1991">
-    </div>
-    <div class="dados-produto">
-        <div><span>MARINA LIMA</span><strong>R$ 169,00</strong></div>
-        <h3>Não Sei Dançar</h3>
-        <small>LP · 1991 · Álbum: Marina Lima</small>
-        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
-    </div>
-</article>
-
-<!-- PRODUTO 6 -->
-<article class="produto">
-    <div class="moldura-capa">
-        <span class="etiqueta">ROCK BRASILEIRO</span>
-        <img src="https://akamai.sscdn.co/uploadfile/letras/albuns/9/2/7/c/1846371688390891.jpg" alt="Capa do álbum Lança Perfume, de Rita Lee">
-    </div>
-    <div class="dados-produto">
-        <div><span>RITA LEE</span><strong>R$ 199,00</strong></div>
-        <h3>Lança Perfume</h3>
-        <small>LP · 1980 · Álbum: Rita Lee</small>
-        <button class="adicionar-carrinho">Adicionar ao carrinho</button>
+{% empty %}
+<p>Nenhum disco cadastrado.</p>
+{% endfor %}
     </div>
 </article>
 
