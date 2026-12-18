@@ -1,1 +1,29 @@
-j
+name: Preparar projeto Django
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verificacao:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar Django
+        run: pip install Django
+
+      - name: Criar migracoes
+        run: python manage.py makemigrations loja
+
+      - name: Verificar projeto
+        run: python manage.py check
