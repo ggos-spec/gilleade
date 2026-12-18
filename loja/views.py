@@ -1,5 +1,11 @@
+
 from django.shortcuts import render
+from .models import Produto
+
 
 def index(request):
-    return render(request, 'loja/index.html')
-# Create your views here.
+    produtos = Produto.objects.all()
+
+    return render(request, 'loja/index.html', {
+        'produtos': produtos
+    })
