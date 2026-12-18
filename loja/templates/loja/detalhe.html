@@ -1,0 +1,31 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ produto.nome }} | Discos e Devaneios</title>
+    <link rel="stylesheet" href="{% static 'loja/style.css' %}">
+</head>
+<body>
+    <main>
+        <a href="/">Voltar à loja</a>
+
+        <section class="detalhe-produto">
+            {% if produto.imagem %}
+                <img src="{% static produto.imagem %}" alt="{{ produto.nome }}">
+            {% endif %}
+
+            <h1>{{ produto.nome }}</h1>
+            <p>{{ produto.descricao }}</p>
+            <strong>R$ {{ produto.preco }}</strong>
+
+            <form action="/carrinho/adicionar/{{ produto.id }}/" method="post">
+                {% csrf_token %}
+                <button type="submit">Adicionar ao carrinho</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
