@@ -21,10 +21,10 @@
             <p>{{ produto.descricao }}</p>
             <strong>R$ {{ produto.preco }}</strong>
 
-            <form action="/carrinho/adicionar/{{ produto.id }}/" method="post">
-                {% csrf_token %}
-                <button type="submit">Adicionar ao carrinho</button>
-            </form>
+            <form action="{% url 'adicionar_carrinho' produto.id %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Adicionar ao carrinho</button>
+</form>
         </section>
     </main>
 </body>
